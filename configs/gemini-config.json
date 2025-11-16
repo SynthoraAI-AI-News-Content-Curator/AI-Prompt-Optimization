@@ -1,0 +1,153 @@
+{
+  "model_configurations": {
+    "summarization": {
+      "model": "gemini-1.5-pro",
+      "temperature": 0.3,
+      "top_p": 0.9,
+      "top_k": 40,
+      "max_output_tokens": 500,
+      "candidate_count": 1,
+      "stop_sequences": [],
+      "safety_settings": [
+        {
+          "category": "HARM_CATEGORY_HATE_SPEECH",
+          "threshold": "BLOCK_MEDIUM_AND_ABOVE"
+        },
+        {
+          "category": "HARM_CATEGORY_DANGEROUS_CONTENT",
+          "threshold": "BLOCK_MEDIUM_AND_ABOVE"
+        },
+        {
+          "category": "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+          "threshold": "BLOCK_MEDIUM_AND_ABOVE"
+        },
+        {
+          "category": "HARM_CATEGORY_HARASSMENT",
+          "threshold": "BLOCK_MEDIUM_AND_ABOVE"
+        }
+      ],
+      "optimization_notes": "Lower temperature (0.3) for consistent, factual summaries. Max tokens limited to 500 to enforce conciseness."
+    },
+    "sentiment_analysis": {
+      "model": "gemini-1.5-pro",
+      "temperature": 0.2,
+      "top_p": 0.85,
+      "top_k": 40,
+      "max_output_tokens": 800,
+      "candidate_count": 1,
+      "response_mime_type": "application/json",
+      "optimization_notes": "Very low temperature (0.2) for consistent sentiment scoring. JSON output for structured results."
+    },
+    "bias_detection": {
+      "model": "gemini-1.5-pro",
+      "temperature": 0.25,
+      "top_p": 0.9,
+      "top_k": 50,
+      "max_output_tokens": 1500,
+      "candidate_count": 1,
+      "response_mime_type": "application/json",
+      "optimization_notes": "Slightly higher tokens (1500) for detailed bias analysis. JSON for structured output."
+    },
+    "classification": {
+      "model": "gemini-1.5-flash",
+      "temperature": 0.1,
+      "top_p": 0.8,
+      "top_k": 20,
+      "max_output_tokens": 1000,
+      "candidate_count": 1,
+      "response_mime_type": "application/json",
+      "optimization_notes": "Using Flash model for speed. Very low temperature (0.1) for consistent classification."
+    },
+    "qa_rag": {
+      "model": "gemini-1.5-pro",
+      "temperature": 0.2,
+      "top_p": 0.9,
+      "top_k": 40,
+      "max_output_tokens": 800,
+      "candidate_count": 1,
+      "optimization_notes": "Low temperature for factual accuracy. Retrieval-augmented generation for grounded answers."
+    },
+    "content_analysis": {
+      "model": "gemini-1.5-pro",
+      "temperature": 0.2,
+      "top_p": 0.9,
+      "top_k": 40,
+      "max_output_tokens": 2000,
+      "candidate_count": 1,
+      "response_mime_type": "application/json",
+      "optimization_notes": "Higher token limit (2000) for comprehensive entity extraction and analysis."
+    },
+    "agentic_pipeline": {
+      "model": "gemini-1.5-pro",
+      "temperature": 0.2,
+      "top_p": 0.9,
+      "top_k": 40,
+      "max_output_tokens": 2500,
+      "candidate_count": 1,
+      "response_mime_type": "application/json",
+      "optimization_notes": "Extended tokens for complex multi-agent processing. JSON for state management."
+    }
+  },
+  "rate_limiting": {
+    "requests_per_minute": 60,
+    "tokens_per_minute": 32000,
+    "retry_strategy": {
+      "max_attempts": 3,
+      "backoff_factor": 2,
+      "initial_delay_ms": 1000,
+      "max_delay_ms": 10000
+    }
+  },
+  "api_keys": {
+    "primary": "${GOOGLE_AI_API_KEY}",
+    "fallback_1": "${GOOGLE_AI_API_KEY1}",
+    "fallback_2": "${GOOGLE_AI_API_KEY2}",
+    "fallback_3": "${GOOGLE_AI_API_KEY3}",
+    "rotation_strategy": "round_robin"
+  },
+  "performance_tuning": {
+    "batch_processing": {
+      "enabled": true,
+      "batch_size": 10,
+      "max_concurrent": 5,
+      "delay_between_batches_ms": 1000
+    },
+    "caching": {
+      "enabled": true,
+      "ttl_seconds": 3600,
+      "cache_summarizations": true,
+      "cache_classifications": true,
+      "cache_sentiment": false
+    },
+    "streaming": {
+      "enabled": false,
+      "use_for": ["qa_rag"]
+    }
+  },
+  "quality_assurance": {
+    "min_confidence_threshold": 0.75,
+    "enable_hallucination_detection": true,
+    "enable_fact_checking": false,
+    "enable_bias_monitoring": true,
+    "log_low_confidence_results": true
+  },
+  "monitoring": {
+    "log_all_requests": true,
+    "log_prompts": false,
+    "log_responses": true,
+    "track_token_usage": true,
+    "track_latency": true,
+    "alert_on_errors": true,
+    "alert_threshold": {
+      "error_rate": 0.05,
+      "latency_p95_ms": 5000
+    }
+  },
+  "deployment": {
+    "environment": "production",
+    "region": "us-central1",
+    "fallback_region": "us-east1",
+    "use_vertex_ai": false,
+    "enable_a_b_testing": true
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "ai-prompt-optimization",
+  "version": "1.0.0",
+  "description": "Optimized AI prompts and configurations for the SynthoraAI - AI-Powered Article Content Curator",
+  "main": "index.js",
+  "scripts": {
+    "validate": "node scripts/validate-prompts.js",
+    "test": "jest",
+    "lint": "eslint . --ext .js,.ts",
+    "format": "prettier --write \"**/*.{js,ts,json,md}\"",
+    "benchmark": "python scripts/benchmark-prompts.py"
+  },
+  "keywords": [
+    "ai",
+    "prompt-engineering",
+    "google-gemini",
+    "gpt",
+    "nlp",
+    "summarization",
+    "sentiment-analysis",
+    "classification",
+    "government",
+    "news",
+    "content-curation"
+  ],
+  "author": "David Nguyen <hoangson091104@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SynthoraAI-AI-News-Content-Curator/AI-Prompt-Optimization.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SynthoraAI-AI-News-Content-Curator/AI-Prompt-Optimization/issues"
+  },
+  "homepage": "https://github.com/SynthoraAI-AI-News-Content-Curator/AI-Prompt-Optimization#readme",
+  "devDependencies": {
+    "@types/jest": "^29.5.0",
+    "@types/node": "^20.0.0",
+    "eslint": "^8.40.0",
+    "jest": "^29.5.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.1.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
